@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📘 السلامة الرقمية — dashboard</title>
+
+  <style>
+    body {
+      font-family: "Tajawal", sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+    }
+
+    /* هيدر */
+    header {
+      background: linear-gradient(to right, #e3f2fd, #bbdefb);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 10px rgba(231, 32, 148, 0.15);
+    }
+
+    header h1 {
+      color: #ac6b8e;
+      font-size: 1.9rem;
+      margin: 0;
+    }
+
+    .logout-btn {
+      padding: 10px 18px;
+      border: none;
+      background: #b37199;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover { background: #f4b4e7; }
+
+    /* المحتوى */
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #e4bbc0;
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: #333;
+    }
+
+    .sections {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 20px;
+    }
+
+    .box {
+      background: #e1f5fe;
+      padding: 20px;
+      border-radius: 14px;
+      text-align: center;
+      border: 2px solid #852e2b;
+      transition: 0.3s;
+    }
+
+    .box:hover {
+      transform: scale(1.05);
+      background: #874e69;
+    }
+
+    .box h3 {
+      color: #e89cc6;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    /* فوتر */
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      padding: 20px;
+      color: #555;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>📘 حملة السلامة الرقمية</h1>
+    <button class="logout-btn" onclick="location.href='project_details_awareness.html'">تسجيل خروج</button>
+  </header>
+
+  <div class="container">
+    <h2>🔰 مقدمة عن المشروع</h2>
+    <p>
+      حملة توعوية تهدف إلى نشر ثقافة الاستخدام الآمن للإنترنت وتعزيز الوعي الرقمي لدى الطلاب والمجتمع،
+      من خلال تقديم نصائح وإرشادات عملية تساعد على حماية الخصوصية وتقليل المخاطر الإلكترونية.
+    </p>
+
+    <div class="sections">
+
+      <div class="box">
+        <h3>🛡 أساسيات الأمن الرقمي</h3>
+        <p>معلومات مهمة لحماية حساباتك وخصوصيتك.</p>
+      </div>
+
+      <div class="box">
+        <h3>📵 الاستخدام الآمن للهواتف</h3>
+        <p>طرق منع التتبع، والبرامج الخبيثة.</p>
+      </div>
+
+      <div class="box">
+        <h3>📚 موارد توعوية</h3>
+        <p>أدلة وملفات جاهزة للتحميل.</p>
+      </div>
+
+      <div class="box">
+        <h3>🧒 حماية الأطفال</h3>
+        <p>إرشادات مهمة لأولياء الأمور.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة © 2025 — حملة السلامة الرقمية
+  </footer>
+
+</body>
+</html>

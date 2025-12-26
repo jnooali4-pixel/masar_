@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة المتدرب - منصة مسار</title>
+
+  <!-- ✨ هنا تحطين رابط ملف التنسيقات -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* باقي أكواد CSS الخاصة بالصفحة */
+
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:"Tajawal",sans-serif;
+      background:linear-gradient(rgba(255,255,255,0.25),rgba(255,255,255,0.25)),url("images/الرئيسية_kk.jpg")no-repeat center center fixed;
+      background-size:cover;color:#3a2c28;overflow-x:hidden;
+    }
+    header{background:#7b0000;color:#fff;height:85px;display:flex;align-items:center;justify-content:center;position:fixed;top:0;width:100%;z-index:10;box-shadow:0 3px 10px rgba(0,0,0,0.25);}
+    .header-links{position:absolute;right:40px;display:flex;gap:25px;}
+    .header-links a{color:#fff;text-decoration:none;font-weight:bold;font-size:1.05rem;transition:0.3s;}
+    .header-links a:hover{color:#f6d7b0;}
+    .center-logo{display:flex;align-items:center;gap:10px;}
+    .center-logo img{width:44px;height:44px;border-radius:50%;}
+    .center-logo h1{font-size:1.9rem;font-weight:800;}
+    .logout-btn{position:absolute;left:40px;background:#f6e6d2;color:#7b0000;border:none;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;transition:0.3s;}
+    .logout-btn:hover{background:#fbead4;}
+    .sidebar{position:fixed;right:-230px;top:85px;width:230px;height:100%;background:#f8e7d9;box-shadow:-3px 0 10px rgba(0,0,0,0.15);border-left:3px solid #7b0000;transition:right 0.4s ease;z-index:5;padding-top:30px;}
+    .sidebar.active{right:0;}
+    .sidebar a{display:block;padding:15px 25px;text-decoration:none;font-weight:bold;color:#7b0000;font-size:1.05rem;transition:background 0.3s;}
+    .sidebar a:hover{background:#f3d9c2;}
+    .toggle-btn{position:fixed;right:15px;top:100px;background:#7b0000;color:#fff;border:none;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:1.3rem;z-index:6;transition:transform 0.3s;}
+    .toggle-btn:hover{transform:scale(1.1);}
+    .container{display:flex;justify-content:center;align-items:flex-start;padding:150px 60px;gap:60px;animation:fadeIn 1.5s ease;}
+    .project-box{flex:2;background-color:rgba(255,255,255,0.92);border:2px solid #7b0000;border-radius:16px;padding:40px;text-align:center;box-shadow:0 6px 15px rgba(0,0,0,0.1);}
+    .project-box h1{color:#7b0000;font-size:2.6rem;margin-bottom:20px;font-weight:800;}
+    .project-box p{font-size:1.2rem;color:#3a2c28;line-height:1.8;margin-bottom:15px;}
+    .link-btn{background-color:#7b0000;color:#fff;border:none;padding:12px 22px;border-radius:8px;font-weight:bold;cursor:pointer;transition:0.3s;margin-top:20px;}
+    .link-btn:hover{background-color:#9d1a1a;transform:scale(1.05);}
+    .student-box{background-color:rgba(255,255,255,0.9);border:2px solid #7b0000;border-radius:14px;padding:25px;width:300px;box-shadow:0 6px 15px rgba(0,0,0,0.1);text-align:right;}
+    .student-box h3{color:#7b0000;font-size:1.8rem;margin-bottom:15px;border-bottom:2px solid #7b0000;padding-bottom:5px;}
+    .student-box p{font-size:1.1rem;color:#3a2c28;line-height:1.8;margin-bottom:10px;}
+    .back-btn{display:block;margin:40px auto 60px;background-color:#7b0000;color:#fff;border:none;border-radius:10px;padding:14px 35px;font-weight:bold;font-size:1.3rem;cursor:pointer;transition:0.3s;box-shadow:0 4px 12px rgba(123,0,0,0.25);}
+    .back-btn:hover{background-color:#9d1a1a;transform:scale(1.05);}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-links">
+      <a href="dashboard.html">الصفحة الرئيسية</a>
+      <a href="about.html">نبذة عنا</a>
+      
+    </div>
+    <div class="center-logo">
+      <img src="images/صورة مسار.jpg" alt="شعار مسار">
+      <h1>MASAR</h1>
+    </div>
+    <button class="logout-btn" onclick="window.location.href='index.html'">تسجيل خروج</button>
+  </header>
+
+ <!-- 🟫 الشريط الجانبي -->
+<button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+<div class="sidebar" id="sidebar">
+  <a href="upload_project.html">📁 رفع مشروع</a>
+  <a href="upload_report.html">📝 رفع تقرير</a>
+  <a href="student_profile.html">👤 ملف المتدرب</a>
+</div>
+
+
+  <div class="container">
+    <div class="student-box">
+      <h3>📋 معلومات المتدرب</h3>
+      <p><strong>الاسم:</strong> نواف تركي العتيبي</p>
+      <p><strong>البريد الإلكتروني:</strong> nawaf.a@masar.com</p>
+    </div>
+
+    <div class="project-box">
+      <h1>🌿 مشروع بيئي</h1>
+      <p><strong>اسم المشروع:</strong> بيئتنا مسؤوليتنا</p>
+      <p><strong>فكرة المشروع:</strong> مشروع توعوي يهدف إلى تقليل النفايات البلاستيكية عبر حملات ميدانية رقمية، وتشجيع إعادة التدوير داخل المؤسسات التعليمية.</p>
+      <div class="project-info">
+        <p>📅 <strong>تاريخ المشروع:</strong> نوفمبر 2025</p>
+        <p>🏫 <strong>الجهة التعليمية:</strong>الكلية التقنية بتبوك</p>
+        <p>🌟 <strong>حالة المشروع:</strong> مرشح — ضمن أفضل المشاريع البيئية</p>
+      </div>
+      
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar(){
+      document.getElementById('sidebar').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>

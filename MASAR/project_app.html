@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎯 التطبيق المصغّر - منصة مسار</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Tajawal", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e4eeff, #f4e7ff);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 1200px;
+      height: 600px;
+      display: flex;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      background: white;
+      position: relative;
+      transform: scale(1);
+      transition: transform 0.6s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      transition: transform 0.8s ease, opacity 0.5s ease;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #cad7ff, #e9d5ff);
+      text-align: center;
+      opacity: 1;
+    }
+
+    .slide.active {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .slide.inactive {
+      transform: scale(0.9);
+      opacity: 0.5;
+    }
+
+    .slide h2 {
+      color: #2f3591;
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .slide p {
+      color: #333;
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      width: 70%;
+    }
+
+    .nav-btns {
+      position: absolute;
+      bottom: 30px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    button {
+      background: #5b6ef5;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background: #3c50d9;
+      transform: scale(1.05);
+    }
+
+    .disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 60%;
+      margin-bottom: 10px;
+      text-align: center;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="slider">
+    <div class="slide active">
+      <h2>👋 تسجيل الدخول</h2>
+      <p>أدخل اسم المستخدم وكلمة المرور لبدء استخدام التطبيق.</p>
+      <input type="text" placeholder="اسم المستخدم">
+      <input type="password" placeholder="كلمة المرور">
+    </div>
+
+    <div class="slide inactive">
+      <h2>🏠 الصفحة الرئيسية</h2>
+      <p>هنا يمكنك استعراض محتوى التطبيق ورؤية آخر التحديثات والمشاريع.</p>
+    </div>
+
+    <div class="slide inactive">
+      <h2>🔔 التنبيهات</h2>
+      <p>اطّلع على آخر التنبيهات والإشعارات المرتبطة بمشاريعك وتقاريرك.</p>
+    </div>
+
+    <div class="slide inactive">
+      <h2>✅ الملخص</h2>
+      <p>تم استعراض جميع الواجهات بنجاح! يمكنك العودة أو إنهاء العرض الآن.</p>
+    </div>
+
+    <div class="nav-btns">
+      <button id="prevBtn" class="disabled">السابق</button>
+      <button id="nextBtn">التالي</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    const nextBtn = document.getElementById("nextBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const slider = document.getElementById("slider");
+
+    let index = 0;
+
+    function updateSlide() {
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active", "inactive");
+        slide.classList.add(i === index ? "active" : "inactive");
+      });
+
+      slider.style.transform = `translateX(-${index * 100}%)`;
+      prevBtn.classList.toggle("disabled", index === 0);
+      nextBtn.textContent = index === slides.length - 1 ? "إنهاء" : "التالي";
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (index < slides.length - 1) {
+        slider.style.transform = "scale(0.98)";
+        setTimeout(() => {
+          index++;
+          updateSlide();
+          slider.style.transform = "scale(1)";
+        }, 200);
+      } else {
+        alert("🎉 انتهيت من استعراض التطبيق!");
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (index > 0) {
+        slider.style.transform = "scale(0.98)";
+        setTimeout(() => {
+          index--;
+          updateSlide();
+          slider.style.transform = "scale(1)";
+        }, 200);
+      }
+    });
+  </script>
+
+</body>
+</html>

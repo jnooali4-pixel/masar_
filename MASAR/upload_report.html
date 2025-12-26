@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📝 رفع تقرير - منصة مسار</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* إعدادات عامة */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Tajawal", sans-serif;
+    }
+
+    body {
+      color: #3a2c28;
+      background: linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.1)),
+        url("images/الرئيسية_kk.jpg") no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: -1;
+    }
+
+    /* الهيدر */
+    .dash-header {
+      background-color: #7b0000;
+      color: #fff;
+      height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-links {
+      position: absolute;
+      right: 40px;
+      display: flex;
+      gap: 25px;
+    }
+
+    .header-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.05rem;
+      transition: 0.3s;
+    }
+
+    .header-links a:hover {
+      color: #f6d7b0;
+    }
+
+    .center-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .center-logo img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+    }
+
+    .center-logo h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .logout-btn {
+      position: absolute;
+      left: 40px;
+      background: #fff;
+      color: #7b0000;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: #d8c7b2;
+    }
+
+    /* نموذج رفع التقرير */
+    .form-container {
+  background-color: #fff;
+  max-width: 2500px; /* ← زيدي الرقم هنا */
+  margin: 80px auto;
+  padding: 70px 60px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border: 2px solid #7b0000;
+  text-align: center;
+  flex: 1;
+}
+
+
+    h1 {
+      color: #7b0000;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      text-align: right;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #4b2e2e;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    .question {
+      background-color: #f9f3ee;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 18px;
+      border: 1px solid #d8c7b2;
+    }
+
+    .question h3 {
+      color: #7b0000;
+      margin-bottom: 10px;
+    }
+
+    .options label {
+      display: block;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+
+    .upload-section {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .attach-btn, .send-btn {
+      background-color: #7b0000;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .attach-btn:hover, .send-btn:hover {
+      background-color: #9d1a1a;
+      transform: scale(1.05);
+    }
+
+    #file-name {
+      color: #4b2e2e;
+      font-size: 0.95rem;
+      margin-top: 8px;
+      text-align: left;
+      direction: ltr;
+    }
+
+    .success-message {
+      display: none;
+      margin-top: 15px;
+      color: #155724;
+      background-color: #d4edda;
+      border: 1px solid #c3e6cb;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .file-preview {
+      margin-top: 25px;
+      border-top: 1px solid #ddd;
+      padding-top: 15px;
+      text-align: center;
+    }
+
+    .file-preview a {
+      color: #7b0000;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* نافذة التأكيد */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .popup-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      border: 2px solid #7b0000;
+    }
+
+    .popup-content button {
+      margin: 10px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .confirm-btn {
+      background: #7b0000;
+      color: #fff;
+    }
+
+    .cancel-btn {
+      background: #ddd;
+    }
+
+    /* شريط التحميل */
+    .progress-container {
+      width: 100%;
+      background: #f1e3e3;
+      border-radius: 10px;
+      margin-top: 20px;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 15px;
+      width: 0%;
+      background: #7b0000;
+      border-radius: 10px;
+      transition: width 0.2s ease;
+    }
+
+    /* ✅ الفوتر المثبت */
+    .footer {
+      background: #7b0000;
+      color: #fff;
+      text-align: center;
+      padding: 18px;
+      border-top: 2px solid #a36c71;
+      font-weight: 600;
+      margin-top: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- الهيدر -->
+  <header class="dash-header">
+    <div class="header-links">
+      <a href="index.html">الصفحة الرئيسية</a>
+      <a href="about.html">نبذة عنا</a>
+      
+    </div>
+
+    <div class="center-logo">
+      <img src="images/صورة مسار.jpg" alt="شعار مسار">
+      <h1>📝 رفع تقرير</h1>
+    </div>
+
+    <button class="logout-btn" onclick="location.href='index.html'">تسجيل خروج</button>
+  </header>
+
+  <!-- النموذج -->
+  <div class="form-container">
+    <h1>📝 رفع تقرير المتدرب</h1>
+
+    <form id="reportForm">
+      <label>عنوان التقرير:</label>
+      <input type="text" name="report_title" placeholder="أدخل عنوان التقرير" required>
+
+      <label>ملخص التقرير:</label>
+      <textarea name="report_summary" placeholder="أدخل ملخصاً مختصراً عن التقرير..." required></textarea>
+
+      <div class="question">
+        <h3>🎯 ما الدافع وراء إعداد هذا التقرير؟</h3>
+        <div class="options">
+          <label><input type="radio" name="motivation" required> تطوير مهاراتي في البحث والتحليل</label>
+          <label><input type="radio" name="motivation"> توثيق تجربة تدريبية ناجحة</label>
+          <label><input type="radio" name="motivation"> تقديم فكرة تطويرية للمؤسسة</label>
+        </div>
+      </div>
+
+      <div class="upload-section">
+        <input type="file" id="fileInput" hidden onchange="showFileName()">
+        <button type="button" class="attach-btn" onclick="document.getElementById('fileInput').click()">📎 إرفاق تقرير</button>
+        <button type="button" class="send-btn" id="sendBtn">إرسال التقرير</button>
+      </div>
+
+      <div id="file-name"></div>
+    </form>
+
+    <div class="progress-container" id="progressContainer">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="success-message" id="successMsg">✅ تم إرسال التقرير بنجاح!</div>
+    <div class="file-preview" id="filePreview"></div>
+  </div>
+
+  <!-- نافذة التأكيد -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h3>هل أنت متأكدة من إرسال التقرير؟</h3>
+      <button class="confirm-btn" id="confirmBtn">تأكيد الإرسال</button>
+      <button class="cancel-btn" id="cancelBtn">إلغاء</button>
+    </div>
+  </div>
+
+  <audio id="successSound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_6e9b8e8e5c.mp3"></audio>
+
+  <!-- ✅ الفوتر -->
+  <footer class="footer">
+    <p>© منصة مسار — جميع الحقوق محفوظة 2025</p>
+  </footer>
+
+  <script>
+    function showFileName() {
+      const input = document.getElementById('fileInput');
+      const fileName = input.files.length > 0 ? input.files[0].name : '';
+      document.getElementById('file-name').textContent = fileName ? '📂 ' + fileName : '';
+    }
+
+    const sendBtn = document.getElementById("sendBtn");
+    const popup = document.getElementById("popup");
+    const confirmBtn = document.getElementById("confirmBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const successMsg = document.getElementById("successMsg");
+    const fileInput = document.getElementById("fileInput");
+    const filePreview = document.getElementById("filePreview");
+    const progressContainer = document.getElementById("progressContainer");
+    const progressBar = document.getElementById("progressBar");
+    const successSound = document.getElementById("successSound");
+
+    sendBtn.addEventListener("click", () => {
+      if (fileInput.files.length === 0) {
+        alert("📄 الرجاء اختيار تقرير قبل الإرسال!");
+      } else {
+        popup.style.display = "flex";
+      }
+    });
+
+    confirmBtn.addEventListener("click", () => {
+      popup.style.display = "none";
+      progressContainer.style.display = "block";
+      progressBar.style.width = "0%";
+      successMsg.style.display = "none";
+      filePreview.innerHTML = "";
+
+      sendBtn.innerHTML = "⏳ جاري الإرسال...";
+      sendBtn.disabled = true;
+
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += 5;
+        progressBar.style.width = progress + "%";
+        if (progress >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            sendBtn.innerHTML = "📤 إرسال التقرير";
+            sendBtn.disabled = false;
+            successMsg.style.display = "block";
+            progressContainer.style.display = "none";
+            successSound.play();
+
+            const file = fileInput.files[0];
+            const fileURL = URL.createObjectURL(file);
+            filePreview.innerHTML = `<p>📎 التقرير المرفق:</p><a href="${fileURL}" target="_blank">${file.name}</a>`;
+          }, 600);
+        }
+      }, 150);
+    });
+
+    cancelBtn.addEventListener("click", () => {
+      popup.style.display = "none";
+    });
+  </script>
+</body>
+</html>

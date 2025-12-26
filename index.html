@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة المتدرب - منصة مسار</title>
+
+  <!-- ✨ هنا تحطين رابط ملف التنسيقات -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    
+    :root {
+      --maroon: #7b0000;
+      --beige: #f5ebe0;
+      --light-beige: #e8d4c0;
+      --text-dark: #3c1f1f;
+      --text-light: #fff;
+    }
+ 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Tajawal", sans-serif;
+      background: url("images/p.jpg") center/cover no-repeat fixed;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ===== الهيدر ===== */
+    header {
+      background: var(--maroon);
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,.3);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+    }
+
+    .links {
+      display: flex;
+      gap: 25px;
+      margin-right: 20px;
+    }
+
+    .links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.15rem;
+      transition: 0.3s;
+    }
+
+    .links a:hover {
+      color: var(--light-beige);
+      transform: scale(1.1);
+    }
+
+    .logo {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .logo img {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    /* ===== النصوص والأزرار ===== */
+    .right-rail {
+      position: relative;
+      max-width: 600px;
+      margin-right: 10vw;
+      margin-top: 25vh;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 25px;
+      animation: fadeInMove 1.5s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeInMove {
+      from { opacity: 0; transform: translateX(60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .welcome-title {
+      font-size: 3.6rem;
+      font-weight: 800;
+      color: var(--maroon);
+      text-shadow: 1px 1px 4px rgba(255,255,255,0.6);
+    }
+
+    .welcome-sub {
+      font-size: 1.4rem;
+      line-height: 1.8;
+      background: rgba(245, 235, 224, 0.92);
+      color: #3c1f1f;
+      font-weight: 600;
+      padding: 16px 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      border-right: 5px solid var(--maroon);
+      transition: 0.3s;
+    }
+
+    .welcome-sub:hover { transform: scale(1.02); }
+
+    .btns {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 280px;
+      align-items: flex-end;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+      background: var(--maroon);
+      transition: 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .btn:hover {
+      background: #9d1a1a;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    /* ===== النوافذ المنبثقة ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 20;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+    }
+
+    .modal-content {
+      background: #fff;
+      margin: 10% auto;
+      padding: 25px;
+      border-radius: 15px;
+      width: 340px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+      animation: pop 0.4s ease;
+      border-top: 5px solid var(--maroon);
+    }
+
+    @keyframes pop {
+      from {opacity: 0; transform: scale(0.8);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    .modal-content h3 {
+      color: var(--maroon);
+      margin-bottom: 15px;
+      font-weight: 800;
+    }
+
+    input[type="email"], input[type="password"] {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1.5px solid #d5bfb4;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--maroon);
+      box-shadow: 0 0 5px rgba(123,0,0,0.3);
+    }
+
+    .modal button {
+      background-color: var(--maroon);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin-top: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .modal button:hover {
+      background-color: #9d1a1a;
+      transform: scale(1.05);
+    }
+
+    .close {
+      color: var(--maroon);
+      float: left;
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover { color: #9d1a1a; }
+
+    /* ===== شاشة التحميل ===== */
+    .loading {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255,255,255,0.9);
+      z-index: 999;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      color: var(--maroon);
+    }
+
+    .spinner {
+      width: 55px;
+      height: 55px;
+      border: 5px solid #d9b8b8;
+      border-top: 5px solid var(--maroon);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes spin {
+      0% {transform: rotate(0deg);}
+      100% {transform: rotate(360deg);}
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== الهيدر ===== -->
+  <header>
+    <nav class="links">
+      <a href="index.html">الصفحة الرئيسية</a>
+      <a href="about.html">نبذة عنا</a>
+    </nav>
+
+    <div class="logo">
+      <h2>MASAR</h2>
+      <img src="images/صورة مسار.jpg" alt="MASAR logo">
+    </div>
+  </header>
+
+  <!-- ===== المحتوى ===== -->
+  <section class="right-rail">
+    <h1 class="welcome-title">مرحباً بك في منصة مسار</h1>
+    <p class="welcome-sub">
+      منصة <b>مسار</b> — منصتك لتوثيق الإبداع والتميّز، حيث تتحول إنجازات المتدربين إلى فرص تفتح آفاق المستقبل بإبداع وتميز.
+    </p>
+
+    <div class="btns">
+      <button class="btn" onclick="openModal('loginModal')">تسجيل الدخول</button>
+      <button class="btn" onclick="openModal('guestModal')">تسجيل كزائر</button>
+    </div>
+  </section>
+
+  <!-- نافذة تسجيل الدخول -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('loginModal')">&times;</span>
+      <h3>تسجيل الدخول</h3>
+      <form onsubmit="return handleLogin()">
+        <input type="email" id="uniEmail" placeholder="أدخل بريدك الجامعي" required>
+        <input type="password" id="uniPass" placeholder="أدخل كلمة المرور" required>
+        <button type="submit">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تسجيل كزائر -->
+  <div id="guestModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('guestModal')">&times;</span>
+      <h3>تسجيل كزائر</h3>
+      <form onsubmit="return handleGuest()">
+        <input type="email" id="guestEmail" placeholder="أدخل بريدك الإلكتروني" required>
+        <button type="submit">دخول كزائر</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- شاشة التحميل -->
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <span>جارٍ تسجيل الدخول...</span>
+  </div>
+
+  <script>
+    function openModal(id){ document.getElementById(id).style.display="block"; }
+    function closeModal(id){ document.getElementById(id).style.display="none"; }
+
+    function showLoading(callback){
+      const loader=document.getElementById('loading');
+      loader.style.display='flex';
+      setTimeout(()=>{
+        loader.style.display='none';
+        callback();
+      },1200);
+    }
+
+    function handleLogin(){
+      const email=document.getElementById('uniEmail').value;
+      const pass=document.getElementById('uniPass').value;
+      if(email && pass){
+        closeModal('loginModal');
+        showLoading(()=> window.location.href="dashboard.html");
+      }
+      return false;
+    }
+
+    function handleGuest(){
+      const gEmail=document.getElementById('guestEmail').value;
+      if(gEmail){
+        closeModal('guestModal');
+        showLoading(()=> window.location.href="dashboard_guest.html");
+      }
+      return false;
+    }
+
+    window.onclick=function(e){
+      document.querySelectorAll('.modal').forEach(m=>{
+        if(e.target==m){ m.style.display="none"; }
+      });
+    }
+  </script>
+<!-- نافذة منبثقة Popup -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span id="closeModal" class="close">&times;</span>
+    <p id="modalText"></p>
+  </div>
+</div>
+
+</body>
+</html>

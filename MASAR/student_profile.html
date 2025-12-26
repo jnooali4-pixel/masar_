@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة المتدرب - منصة مسار</title>
+
+  <!-- ✨ هنا تحطين رابط ملف التنسيقات -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* باقي أكواد CSS الخاصة بالصفحة */
+
+    body {
+      background-color: #f6f0e9;
+      font-family: "Tajawal", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #7b0000;
+      color: white;
+      padding: 18px 25px;
+      font-size: 2rem;
+      font-weight: bold;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .home-link {
+      position: absolute;
+      right: 25px;
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .home-link:hover {
+      color: #f6caca;
+      text-decoration: underline;
+    }
+
+    .profile-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background-color: #fff;
+      border: 2px solid #7b0000;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      padding: 30px 40px;
+    }
+
+    .profile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #d8c7b2;
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+    }
+
+    .profile-header h2 {
+      color: #7b0000;
+    }
+
+    .profile-header .id {
+      font-weight: bold;
+      color: #3b2b29;
+    }
+
+    .profile-info {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px 30px;
+    }
+
+    .info-item {
+      background-color: #f9f3ee;
+      border-radius: 8px;
+      padding: 12px 15px;
+      border: 1px solid #d8c7b2;
+    }
+
+    .info-item strong {
+      color: #7b0000;
+    }
+
+    .side-menu {
+      margin-top: 30px;
+      border-top: 2px solid #d8c7b2;
+      padding-top: 20px;
+    }
+
+    .side-menu h3 {
+      color: #7b0000;
+      margin-bottom: 10px;
+    }
+
+    .side-menu ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .side-menu li {
+      background-color: #f9f3ee;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      border: 1px solid #d8c7b2;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .side-menu li:hover {
+      background-color: #e5d9c9;
+    }
+
+    .back-btn {
+      display: block;
+      margin: 30px auto 0;
+      background-color: #7b0000;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #9d1a1a;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span>📘 ملف المتدرب</span>
+    <a href="dashboard.html" class="home-link">الصفحة الرئيسية</a>
+  </header>
+
+  <div class="profile-container">
+    <div class="profile-header">
+      <h2>مجد علي محمد آل محبـوب</h2>
+      <span class="id">الرقم التدريبي: 444236581</span>
+    </div>
+
+    <div class="profile-info">
+      <div class="info-item"><strong>البريد الجامعي:</strong> 11234@tvtc-univ.edu.sa</div>
+      <div class="info-item"><strong>رقم الجوال:</strong> 05500009</div>
+      <div class="info-item"><strong>الجنس:</strong> انثى</div>
+      <div class="info-item"><strong>المرحلة:</strong> دبلوم</div>
+      <div class="info-item"><strong>المستوى:</strong> رابع</div>
+      <div class="info-item"><strong>التخصص:</strong> برمجة وتطوير الويب</div>
+      <div class="info-item"><strong>مكان التدريب:</strong> كلية التقنية بنات</div>
+      <div class="info-item"><strong>الفصل الحالي:</strong> 1447 / الفصل التدريبي الثاني</div>
+    </div>
+
+    
+    
+  </div>
+
+</body>
+</html>
